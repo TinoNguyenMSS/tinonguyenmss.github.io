@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Midnight Signal Curated | Midnight Signal Studio</title>
+  <meta name="description" content="An editorial project by Midnight Signal Studio exploring AI and technology, wellness, lifestyle, and digital creativity.">
+  <link rel="canonical" href="https://www.midnightsignalstudio.com/pages/curated.html">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #0b0c10;
+      --surface: #11131b;
+      --text: #e6e6e6;
+      --muted: #b8c2d4;
+      --blue: #6bdcff;
+      --pink: #ff357a;
+      --violet: #a98dd3;
+      --line: #343d50;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--text);
+      font: 1rem/1.65 "Segoe UI", system-ui, sans-serif;
+    }
+    a { color: var(--blue); text-underline-offset: .25em; }
+    a:hover { color: #fff; }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
+    h1, h2, h3, p { margin: 0; }
+    h2 { font-size: clamp(1.65rem, 4vw, 2.65rem); line-height: 1.12; }
+    h3 { font-size: 1.2rem; line-height: 1.3; }
+    .wrap { max-width: 74rem; margin-inline: auto; padding-inline: clamp(1rem, 5vw, 4rem); }
+    .skip { position: absolute; top: .75rem; left: 1rem; z-index: 2; padding: .5rem; background: var(--ink); }
+    .skip:not(:focus) { clip-path: inset(50%); }
+    .masthead { border-bottom: 1px solid var(--line); }
+    .masthead .wrap, .footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .35rem 1.5rem;
+      padding-block: .85rem;
+    }
+    .studio {
+      color: var(--violet);
+      font: bold 1.2rem/1.4 "Old English Text MT", Georgia, serif;
+      text-decoration: none;
+    }
+    .masthead nav { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+    .masthead nav a { display: inline-block; padding-block: .45rem; font-size: .95rem; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding-block: clamp(3rem, 9vw, 7.25rem);
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse at 87% 46%, #1e1833, transparent 64%);
+    }
+    .signal {
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 43%;
+      opacity: .76;
+      background:
+        repeating-radial-gradient(circle at 70% 50%, transparent 0 24px, #6bdcff36 25px 26px, transparent 27px 42px),
+        repeating-linear-gradient(0deg, transparent 0 5px, #a98dd318 6px 7px);
+      mask-image: radial-gradient(ellipse at 70% 50%, #000 2%, transparent 72%);
+    }
+    .eyebrow {
+      color: var(--violet);
+      font: 600 .875rem/1.5 ui-monospace, Consolas, monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin-block: .85rem 1.1rem;
+      font-size: clamp(2rem, 6.9vw, 5.7rem);
+      font-weight: 750;
+      letter-spacing: -.055em;
+      line-height: 1;
+    }
+    h1 span {
+      display: block;
+      margin-top: .14em;
+      color: var(--blue);
+      font-size: .89em;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      text-shadow: 0 0 1.2rem #6bdcff55;
+    }
+    .tagline { font-size: clamp(1.15rem, 2.5vw, 1.5rem); font-weight: 600; }
+    .intro { margin-top: .7rem; max-width: 46ch; color: var(--muted); }
+    .button {
+      display: inline-block;
+      margin-top: 1.35rem;
+      padding: .65rem 1rem;
+      border: 1px solid var(--blue);
+      border-radius: .25rem;
+      background: var(--blue);
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { background: var(--ink); color: var(--blue); }
+    .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.35rem; }
+    .hero-links .button { margin-top: 0; }
+    .section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+    .topics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.3rem; }
+    .topic {
+      padding: 1.15rem;
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--accent, var(--blue));
+      background: var(--surface);
+    }
+    .topic:nth-child(2) { --accent: var(--violet); }
+    .topic:nth-child(3) { --accent: var(--pink); }
+    .topic:nth-child(4) { --accent: #c9a84c; }
+    .topic p, .editorial p, .contact p { margin-top: .65rem; color: var(--muted); }
+    .editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: clamp(1.5rem, 5vw, 4rem);
+      padding-block: clamp(2rem, 5vw, 3.5rem);
+      border-block: 1px solid var(--line);
+    }
+    .disclosure { border-left: 2px solid var(--violet); padding-left: 1.15rem; }
+    .disclosure h2 { font-size: 1.25rem; }
+    .contact a { display: inline-block; margin-top: .65rem; overflow-wrap: anywhere; }
+    .footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    @media (max-width: 56rem) {
+      .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 33rem) {
+      .topics, .editorial { grid-template-columns: 1fr; }
+      .signal { inset-inline-start: 25%; opacity: .4; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="studio" href="https://www.midnightsignalstudio.com/">Midnight Signal Studio</a>
+      <nav aria-label="Curated">
+        <a href="#categories">Categories</a>
+        <a href="#editorial">Editorial</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="signal" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="eyebrow">A Midnight Signal Studio initiative</p>
+        <h1 id="title">Midnight Signal <span>Curated</span></h1>
+        <p class="tagline">Discover thoughtfully. Choose confidently.</p>
+        <p class="intro">An editorial project about the tools, resources, and everyday finds that can help you work, live, and create with more intention.</p>
+        <div class="hero-links">
+          <a class="button" href="#categories">Explore the categories</a>
+          <a href="https://www.pinterest.com/tinonguyenmss/">Find us on Pinterest</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section id="categories" class="section" aria-labelledby="categories-title">
+        <h2 id="categories-title">What we curate</h2>
+        <div class="topics">
+          <div class="topic">
+            <h3>AI &amp; Technology</h3>
+            <p>AI tools, software, and workflows, with attention to what they do well, what they cost, and how they handle your data.</p>
+          </div>
+          <div class="topic">
+            <h3>Wellness</h3>
+            <p>Resources for rest, movement, and everyday routines, with attention to the evidence behind wellness claims.</p>
+          </div>
+          <div class="topic">
+            <h3>Lifestyle</h3>
+            <p>Practical finds for home, work, and daily life, with an eye for durability and ease of use.</p>
+          </div>
+          <div class="topic">
+            <h3>Digital Creativity</h3>
+            <p>Tools and learning resources for writing, design, audio, and video, from first draft through production.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="editorial">
+        <section id="editorial" aria-labelledby="editorial-title">
+          <h2 id="editorial-title">How we choose</h2>
+          <p>We start with a practical question. What does this help someone do? We look at who it suits, what it costs, and where it falls short. When we publish a recommendation, we’ll explain what comes from firsthand use and what comes from research.</p>
+        </section>
+        <section id="disclosure" class="disclosure" aria-labelledby="disclosure-title">
+          <h2 id="disclosure-title">Affiliate disclosure</h2>
+          <p>This page has no affiliate links. If we use an affiliate link in future coverage, we’ll disclose it near the link and may earn a commission on qualifying purchases. We’ll also disclose paid coverage or products provided for evaluation where they’re featured.</p>
+        </section>
+      </div>
+
+      <section id="contact" class="section contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact the studio</h2>
+        <p>Send a tip, suggest a product for evaluation, or get in touch about working together.</p>
+        <a href="mailto:signal@midnightsignalstudio.com?subject=Midnight%20Signal%20Curated">signal@midnightsignalstudio.com</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© Midnight Signal Studio · Concord, CA</p>
+      <a href="#disclosure">Affiliate disclosure</a>
+    </div>
+  </footer>
+</body>
+</html>
