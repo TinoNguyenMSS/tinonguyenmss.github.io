@@ -603,6 +603,7 @@ function draw(){
 }
 seek.oninput=()=>{if(player.readyState){player.currentTime=Number(seek.value);draw()}};
 function state(label){
+ if(player.error)label='Audio unavailable';
  const active=!player.paused&&!player.ended&&!player.error;
  el('glyph').setAttribute('d',active?'M7 5H13V27H7ZM19 5H25V27H19Z':'M9 4L28 16 9 28Z');
  play.setAttribute('aria-label',(active?'Pause':'Play')+' Star Citizen');
