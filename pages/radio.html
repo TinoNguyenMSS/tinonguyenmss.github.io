@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Midnight Signal Radio | Midnight Signal Studio</title>
-<meta name="description" content="Independent radio from the Greater SF Bay Area, CA. Music, candid conversation and original productions from Tino and John. Hear the pre-launch station preview.">
+<meta name="description" content="Independent radio from the Greater SF Bay Area, CA. Music, candid conversation and original productions from Tino and John. Listen to the archived Star Citizen roleplay segment.">
 <style>
 /*Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ThinItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLight.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Light.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-LightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Regular.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Italic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Medium.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-MediumItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Bold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Black.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BlackItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 
@@ -337,7 +337,10 @@ h1 em{position:absolute;left:67%;bottom:-.20em;font:normal .72em/1 Yellow,cursiv
 .track strong{display:block;font-size:21px;margin:7px 0}
 .tiny{font-size:11px;color:#b9b7c9;letter-spacing:1.2px}
 .tag{font-size:11px}.tag:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:8px}
-#wave{width:0;flex:1;height:55px}
+.scrub{position:relative;min-width:0;flex:1;height:55px}
+#wave,#seek{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#seek{opacity:0;cursor:pointer}
+.scrub:focus-within{outline:2px solid #fff;outline-offset:4px}
 .level{gap:12px}.level svg{width:22px;display:block}
 input{accent-color:var(--sun);width:88px;cursor:pointer}
 section.wrap{padding:74px 0;border-bottom:1px solid #363543}
@@ -360,7 +363,7 @@ h1{font-size:min(19vw,104px)}
 .poster p{font-size:14px;max-width:210px}
 .deck{margin-top:-52px;padding:20px;flex-wrap:wrap;gap:16px 12px}
 #play{width:55px}.track{min-width:0;flex:1}.track strong{font-size:17px}.tiny,.tag{font-size:10px}
-#wave{order:4;flex:1 0 100%;height:36px}.level input{display:none}
+.scrub{order:4;flex:1 0 100%;height:44px}.track strong{font-size:clamp(14px,4.2vw,17px)}.level input{display:none}
 section.wrap{padding:48px 0}footer{gap:14px}
 }
 @media(max-width:390px){.meta{font-size:9px;letter-spacing:1px;gap:7px}nav a:first-child{display:none}.deck{padding:15px}.logo svg{width:24px}}
@@ -399,10 +402,11 @@ section.wrap{padding:48px 0}footer{gap:14px}
 <h1><span>MIDNIGHT</span> SIGNAL <em>Radio</em></h1>
 <p>A singular frequency amidst an ocean of slop-juice.</p>
 </div></div>
-<div class="deck wrap" role="region" aria-label="Station preview">
-<button id="play" aria-label="Play station preview"><svg viewBox="0 0 32 32" fill="currentColor"><path id="glyph" d="M9 4L28 16 9 28Z"/></svg></button>
-<div class="track" aria-live="polite"><span class="tag" id="status">Pre-launch</span><strong>Station Preview</strong><span class="tiny" id="counter">00:00 / 00:32</span></div>
-<canvas id="wave" aria-hidden="true"></canvas>
+<div class="deck wrap" role="region" aria-label="MSR archive player">
+<button id="play" aria-label="Play Star Citizen"><svg viewBox="0 0 32 32" fill="currentColor"><path id="glyph" d="M9 4L28 16 9 28Z"/></svg></button>
+<div class="track"><span class="tag" role="status" id="status">MSR Archive</span><strong>Star Citizen [LARPING]</strong><span class="tiny" id="counter">00:00 / 23:43</span></div>
+<audio id="episode" preload="metadata" src="../assets/audio/msr-star-citizen-larping.mp3"></audio>
+<div class="scrub"><canvas id="wave" aria-hidden="true"></canvas><input type="range" min="0" max="1423" step="1" value="0" id="seek" aria-label="Seek in Star Citizen"></div>
 <div class="level"><button id="mute" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9H6L12 4V20L6 15H2Z"/><path id="sound" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/></svg></button><input id="volume" type="range" min="0" max="100" value="70" aria-label="Volume"></div>
 </div>
 <section class="wrap" id="programming">
@@ -562,82 +566,62 @@ function skyline(){
 }
 skyline();window.addEventListener('resize',skyline);
 
-// Original eight-bar synth sketch. Render locally on first play.
-async function sketch(){
- const ctx=new OfflineAudioContext(2,32000*32,32000);
- function note(m,t,len,level,type='sine',attack=.012,pan=0){
-  const osc=ctx.createOscillator(), gain=ctx.createGain(),p=ctx.createStereoPanner();
-  p.pan.value=pan;osc.type=type;osc.frequency.value=440*2**((m-69)/12);
-  gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(level,t+attack);
-  gain.gain.exponentialRampToValueAtTime(.0001,t+len);
-  osc.connect(gain).connect(p).connect(ctx.destination);osc.start(t);osc.stop(t+len);
- }
- const chords=[[38,53,57,60,64],[41,57,60,64,67],[36,52,55,59,62],[34,53,57,60,62]];
- const melody=[76,72,69,67,69,72,76,79,74,71,67,64,65,69,72,74];
- for(let i=0;i<8;i++){
-  let t=i*4,[root,...chord]=chords[i%4];
-  chord.forEach((n,j)=>{note(n,t+j*.035,4.6,.065,'triangle',.35,j*.5-.75);note(n+.09,t,4.5,.05,'sine',.5,.7-j*.46)});
-  for(let j=0;j<6;j++){
-   let a=t+j*2/3;
-   if(i<7||j<3){
-    note(root+(j%3===2?12:0),a,.8,.19,'triangle',.03);
-    note(31,a,.24,.24);
-    note(113,a+1/3,.08,.016,'square',.003);
-   }
-  }
-  for(let j=0;j<4;j++){
-   const n=melody[i%4*4+j],a=t+[0,1,1.67,2.67][j];
-   note(n,a,1.7,.107);note(n+12,a,.44,.027);note(n,a+.5,1.6,.04,'sine',.04,.65);
-  }
- }
- const buf=await ctx.startRendering();
- for(let ch=0;ch<2;ch++){const data=buf.getChannelData(ch);for(let j=0;j<64000;j++)data[data.length-1-j]*=j/64000}
- return buf;
-}
-let ctx,buf,source,gain,start,pos=0,bars=[],muted=false;
-const volume=el('volume'),play=el('play');
+// RMS levels from the archived MP3, scaled for the waveform.
+const bars=[46,46,48,45,45,43,41,42,46,52,51,45,40,42,45,43,43,45,44,42,43,40,43,43,42,46,46,47,44,43,45,46,49,49,50,52,47,48,48,44,53,51,53,54,50,51,52,54,54,52,54,53,51,53,49,54,56,52,56,55,53,53,53,49,46,45,49,53,53,49,45,52,55,51,55,53,55,51,52,54,55,57,53,55,56,52,43,48,48,44,50,51,48,49,47,42,44,44,43,48,42,39,38,38,42,41,38,43,46,41,44,45,49,47,50,48,50,46,39,44,48,49,48,53,49,46,50,52,50,54,53,54,53,53,53,53,53,52,53,53,58,56,54,54,54,58,57,53,56,58,54,57,53,56,46,41,43,42,39,39,38,42,47,43,41,43,42,37,37,41,42,39,41,43,42,39,38,40,43,42,41,41,42,40,38,37,41,43,46,47,45,42,43,42,45,43,39,41,42,41,40,38,46,45,43,46,46,40,41,43,45,41,43,45,42,45,46,45,48,50,49,48,49,51,46,46,47,47,49,49,49,49,47,48,48,49,50,49,51,51,47,46,47,50,50,48,50,50,48,47,47,42,39,37,67,49,40,47,37,40,40,43,49,49,49,48,46,49,50,49,49,51,49,46,47,48,50,51,49,52,49,44,46,42,42,42,43,46,44,47,47,47,51,51,48,52,53,50,52,52,48,46,45,50,51,48,49,49,52,51,54,53,51,51,50,53,53,54,54,56,57,56,54,52,55,47,42,41,42,44,42,48,51,55,53,54,54,52,41,41,42,46,44,48,55,55,54,55,53,57,55,55,55,58,52,46,53,56,57,55,57,53,41,36,39,40,43,50,46,46,44,40,37,45,46,45,45,43,46,39,41,42,42,44,44,46,48,42,43,44,48,46,45,49,48,45,49,48,51,48,46,49,51,47,46,44,48,40,40,40,41,41,37,40,44,45,45,48,46,47,47,45,50,50,49,50,51,49,47,47,47,49,49,51,52,52,50,50,48,54,54,46,64,44,39,39,38,41,40,39,43,43,39,40,39,49,48,47,50,50,48,46,47,47,48,49,49,44,45,43,42,44,45,49,49,50,50,47,47,46,47,48,46,48,48,43,46,47,49,50,48,49,48,45,46,45,50,45,45,48,49,47,48,42,57,70,86,100,81,61,54,6];
+const player=el('episode'), play=el('play'), volume=el('volume'), seek=el('seek');
 function adjust(){
- if(gain)gain.gain.setTargetAtTime(muted?0:volume.value/100,ctx.currentTime,.015);
- const silent=muted||+volume.value===0;
+ player.volume=Number(volume.value)/100;
+ const silent=player.muted||player.volume===0;
  el('mute').setAttribute('aria-label',silent?'Unmute':'Mute');
  el('sound').setAttribute('d',silent?'M16 9L22 15M22 9L16 15':'M15 8Q19 12 15 16M18 5Q25 12 18 19');
 }
-volume.oninput=()=>{muted=false;adjust()};
-el('mute').onclick=()=>{if(+volume.value===0){volume.value=70;muted=false}else muted=!muted;adjust()};
+volume.oninput=()=>{player.muted=false;adjust()};
+el('mute').onclick=()=>{
+ if(+volume.value===0){volume.value=70;player.muted=false}
+ else player.muted=!player.muted;
+ adjust();
+};
+adjust();
+function stamp(t){
+ return [Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
+}
 function draw(){
- const wave=el('wave'),w=wave.clientWidth*2,h=wave.clientHeight*2;
- wave.width=w;wave.height=h;
- const c=wave.getContext('2d'),seconds=source?Math.min(32,ctx.currentTime-start):pos;
- el('counter').textContent='00:'+String(Math.floor(seconds)).padStart(2,'0')+' / 00:32';
- for(let x=0;x<w;x+=10){
-  const u=x/w,a=h*(bars.length?bars[Math.floor(u*256)]:.12+.74*Math.abs(Math.sin(19*u)*Math.cos(53*u)*Math.sin(281*u)));
-  c.fillStyle=u<seconds/32?'#ff46ce':'#a494bb';c.fillRect(x,(h-a)/2,5,a);
+ const wave=el('wave'), w=wave.clientWidth*2,h=wave.clientHeight*2;
+ if(wave.width!==w||wave.height!==h){wave.width=w;wave.height=h}
+ const c=wave.getContext('2d'),seconds=player.currentTime,total=player.duration||1423;
+ c.clearRect(0,0,w,h);
+ seek.max=Math.floor(total);seek.value=Math.floor(seconds);
+ const time=stamp(seconds)+' / '+stamp(total);
+ el('counter').textContent=time;
+ seek.setAttribute('aria-valuetext',time);
+ const count=Math.ceil(w/10);
+ for(let i=0;i<count;i++){
+  const a=h*(.05+.9*Math.max(...bars.slice(Math.floor(i*bars.length/count),Math.ceil((i+1)*bars.length/count)))/100);
+  c.fillStyle=i/count<seconds/total?'#ff46ce':'#a494bb';
+  c.fillRect(i*10,(h-a)/2,5,a);
  }
 }
-draw();window.addEventListener('resize',draw);
-function state(){
- el('glyph').setAttribute('d',source?'M7 5H13V27H7ZM19 5H25V27H19Z':'M9 4L28 16 9 28Z');
- play.setAttribute('aria-label',(source?'Pause':'Play')+' station preview');
- el('status').textContent=source?'Playing preview':'Pre-launch';draw();
+seek.oninput=()=>{if(player.readyState){player.currentTime=Number(seek.value);draw()}};
+function state(label){
+ const active=!player.paused&&!player.ended&&!player.error;
+ el('glyph').setAttribute('d',active?'M7 5H13V27H7ZM19 5H25V27H19Z':'M9 4L28 16 9 28Z');
+ play.setAttribute('aria-label',(active?'Pause':'Play')+' Star Citizen');
+ el('status').textContent=label;
+ draw();
 }
+player.onloadedmetadata=player.ontimeupdate=draw;
+player.onplaying=()=>state('Archive · Playing');
+player.onwaiting=()=>{if(!player.paused)state('Buffering…')};
+player.onpause=()=>state('Archive · Paused');
+player.onended=()=>state('Archive · Replay');
+player.onerror=()=>state('Audio unavailable');
 play.onclick=async()=>{
- if(source){pos=ctx.currentTime-start;source.onended=null;source.stop();source=null;state();return}
- play.disabled=true;
- try{
-  if(!ctx){ctx=new AudioContext();gain=ctx.createGain();gain.connect(ctx.destination);adjust()}
-  await ctx.resume();
-  if(!buf){
-   el('status').textContent='Tuning in…';buf=await sketch();
-   const data=buf.getChannelData(0);
-   for(let i=0;i<256;i++){let peak=0;for(let j=i*4000;j<(i+1)*4000;j++)peak=Math.max(peak,Math.abs(data[j]));bars.push(Math.min(.99,.06+peak*1.44))}
-  }
-  source=ctx.createBufferSource();source.buffer=buf;source.connect(gain);
-  source.onended=()=>{source=null;pos=0;state()};
-  start=ctx.currentTime-pos;source.start(0,pos);state();
- }catch{source=null;state();el('status').textContent='Audio unavailable'}
- finally{play.disabled=false}
+ if(!player.paused){player.pause();return}
+ if(player.error)player.load();
+ if(player.ended)player.currentTime=0;
+ try{await player.play()}catch(e){if(e.name!=='AbortError')state('Audio unavailable')}
 };
-setInterval(()=>{if(source)draw()},125);
+window.addEventListener('resize',draw);
+draw();
 </script>
 </html>
-
