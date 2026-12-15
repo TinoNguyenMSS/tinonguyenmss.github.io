@@ -328,7 +328,7 @@ nav{gap:34px;font-size:14px;font-weight:600}
 h1{font:italic 900 clamp(92px,10.3vw,158px)/.78 Barlow,Impact,sans-serif;letter-spacing:-.026em;position:relative;margin:.18em 0 .34em -.025em;text-shadow:0 5px #120e27,0 0 36px rgb(190 70 255 / calc(var(--b)*.45))}
 h1 span{display:block}
 h1 em{position:absolute;left:67%;bottom:-.20em;font:normal .72em/1 Yellow,cursive;letter-spacing:-.04em;color:var(--sun);transform:rotate(-12deg);text-shadow:0 4px #290636,var(--glow)}
-.poster p{font-size:clamp(16px,1.35vw,21px);margin:0;color:#ede7ff;line-height:1.5}
+.poster p{text-shadow:0 1px 4px #08091e,0 0 10px #08091e;font-size:clamp(16px,1.35vw,21px);margin:0;color:#ede7ff;line-height:1.5}
 .deck{position:relative;margin-top:-40px;padding:28px 3%;background:linear-gradient(120deg,#202334,#121420 65%);border:1px solid #494652;border-radius:16px;box-shadow:0 16px 45px #03040a80;gap:2.5%}
 #play{display:grid;place-items:center;width:72px;aspect-ratio:1;border-radius:50%;background:var(--sun);color:var(--ink);flex:none;box-shadow:var(--glow)}
 #play:hover{background:#ff8ce7}
@@ -509,45 +509,120 @@ function skyline(){
    for(let i=x+3;i<x+b-4;i+=near?7:5)
     if(rand()<.32)rect(i,j,near?4:2,near?3:2,['#ff47debb','#ffc0f7e0','#649affbc','#bc59ffbe'][Math.floor(rand()*4)]);
  }
- ['#78126d','#491059','#281348','#100f2a'].forEach((color,k)=>{
+ // A compressed view across the bay, with the radio mast on the western ridge.
+ const shore=small?489:462, scale=small?.58:Math.min(1,W/1160);
+ const sx=W*(small?.29:.555),px=W*(small?.535:.668),tx=W*(small?.824:.804);
+ const violet='#22113e',light='#ff90ed';
+ function polygon(points,color){
+  c.beginPath();for(const [x,y] of points)c.lineTo(x,y);c.closePath();c.fillStyle=color;c.fill();
+ }
+ function beacon(x,y,r){
+  halo(x,y,r,'#ff00eaff');rect(x-1.5,y-1.5,3,3,'#fff0ff');
+ }
+ // Hilly horizon descending from Twin Peaks.
+ for(let x=0;x<W;x+=2){
+  const hill=shore-scale*(108+48*Math.cos((x-tx)*8/W)+10*Math.sin(x*.023)+4*rand());
+  rect(x,hill,3,shore-hill,'#751260');
+  if(rand()<.55)rect(x,hill+rand()*23,2,1,light);
+ }
+ function blocks(k,color){
   for(let x=0;x<W;){
-   const b=8+rand()*(15+13*k);
-   building(x,Y+115+k*38-rand()*(86+36*k),b,color,k>1);x+=b+rand()*5;
-  }
- });
- const tx=X+R*.17,base=Y+131,top=small?Math.min(278,191+Math.max(0,w-390)*.54):42;
- c.save();c.translate(tx,base);c.scale((base-top)/400,(base-top)/400);
- for(const s of [-1,1]){
-  line(0,-318,s*162,0,'#19132abe',1);
-  line(0,-245,s*215,20,'#19132abe',1);
-  line(s*3,-328,s*36,0,dark,4);
-  line(s*3,-328,s*24,0,dark,2);
-  for(let j=0;j<16;j++){
-   let y=-328+j*20.5,b=3+2*j;
-   line(s*b,y,-s*(b+2),y+20.5,dark,1.8);line(-b,y,b,y,dark,2)
+   const b=(13+rand()*32)*scale;
+   const height=scale*(.48+.52*Math.exp(-(((x-sx)/(.18*W))**2)))*(58+rand()*125-k*38);
+   building(x,shore-height,b,color,k>1);x+=b+2;
   }
  }
- rect(-2,-400,4,87,dark);
- for(let i=0;i<5;i++)rect(-4,-375+i*9,8,3,dark);
- for(let y of [-303,-239,-156,-72]){
-  const a=40+y*.075;rect(-a,y,2*a,5,dark);rect(-a,y-8,2*a,1.5,dark);
-  for(let i=-a;i<=a;i+=5)rect(i,y-8,1,8,dark);
-  rect(-2,y-4,4,4,'#ff00cb');halo(0,y-2,14,'#ff00cced')
+ blocks(0,'#53115e');
+ // Sutro Tower's tripodal legs, three trussed platforms and antenna masts.
+ c.save();c.translate(tx,shore-48*scale);
+ const mast=small?Math.max(.43,.58-Math.max(0,w-400)*.0008):1;
+ c.scale(mast,mast);
+ for(const side of [-1,0,1]){
+  const x=side*36;
+  line(side*43,0,side*14,-140,dark,7);
+  line(side*14,-140,x,-254,dark,6);
+  for(let j=0;j<7;j++){
+   const y=j*20,a=43-29*j/7;
+   line(side*a,-y,0,-y-20,dark,1.6);
+   line(0,-y,side*(a-29/7),-y-20,dark,1.6);
+  }
+  for(let j=0;j<6;j++){
+   const y=-140-j*19,a=14+22*j/6;
+   line(side*a,y,0,y-19,dark,1.5);line(0,y,side*(a+22/6),y-19,dark,1.5);
+  }
+  const tip=side===0?-363:-347;
+  line(x,-255,x,tip,dark,3);
+  for(let j=0;j<6;j++)rect(x-3,-264-j*12,6,9,j%2?'#491449':dark);
+  beacon(x,tip,27);
  }
- for(let x of [-15,12]){rect(x,-293,4,40,dark);rect(x,-289,6,24,dark);line(x,-262,0,-262,dark,2)}
- halo(0,-400,38,'#ff00ddef');halo(0,-400,10,'#ff32d5');rect(-2.5,-403,5,6,'#fffaff');
+ for(const [y,a] of [[-254,43],[-215,36],[-140,21],[-44,41]]){
+  rect(-a,y,a*2,7,dark);rect(-a,y-3,a*2,1,dark);
+  for(let i=-a;i<a;i+=6)rect(i,y-3,1,4,dark);
+  for(const side of [-1,1])beacon(side*a,y+3,13);
+ }
  c.restore();
- building(tx-65,base,135,dark,true);
- rect(tx-69,base,143,7,dark);
- for(let x=tx-65;x<tx+70;x+=9)rect(x,base-11,1.5,12,dark);
- line(tx-65,base-11,tx+70,base-11,dark,2);
- for(let x=0;x<W;x+=82)building(x,510+rand()*60,84,dark,true);
- for(let i=0;i<4;i++){
-  c.strokeStyle=dark;c.lineWidth=1+i*.55;c.beginPath();c.moveTo(tx+54,base-10);
-  c.quadraticCurveTo(tx+158,base+120+i*14,W+4,Y+33+i*22);c.stroke()
+ blocks(1,'#321052');
+ // Salesforce Tower, One Rincon Hill and the stepped financial district.
+ c.save();c.translate(sx,shore);c.scale(scale,scale);
+ for(const [x,y,b] of [[-113,-176,29],[-84,-147,41],[43,-194,30],[79,-156,32]]){
+  building(x,y,b,violet,true);rect(x+5,y-12,b-9,12,violet);
  }
- rect(0,0,W,600,gradient(c.createLinearGradient(0,0,small?W*.85:W*.76,0),'#090e21fa','#0c1025ed','#0c1025aa','#0e102200'));
- rect(0,412,W,188,gradient(c.createLinearGradient(0,412,0,600),'#090c1700','#090c17'));
+ c.beginPath();c.moveTo(-35,0);c.bezierCurveTo(-36,-129,-30,-267,-21,-278);
+ c.quadraticCurveTo(0,-285,21,-278);c.bezierCurveTo(30,-267,36,-129,35,0);c.closePath();c.clip();
+ rect(-36,-285,72,285,gradient(c.createLinearGradient(-36,0,36,0),'#411552','#140f32','#291044','#901064'));
+ rect(-36,-285,72,38,gradient(c.createLinearGradient(0,-283,0,-247),'#ffebff','#fa4de6','#68309e'));
+ for(let j=-279;j<0;j+=5){
+  rect(-36,j,72,1.6,'#0c0e29bd');
+  if(j>-245)for(let x=-32;x<33;x+=4)if(rand()<.42)rect(x,j+2,3,1.6,rand()<.5?'#68bbff':light);
+ }
+ for(let x=-32;x<35;x+=7)rect(x,-282,1,282,'#0d0a2655');
+ c.restore();halo(sx,shore-267*scale,58*scale,'#ff40d888');
+ // Transamerica Pyramid, with elevator wings and a white aluminum spire.
+ c.save();c.translate(px,shore);c.scale(scale,scale);
+ for(const side of [-1,1]){
+  polygon([[side*10,-163],[side*20,-151],[side*20,-71],[side*10,-71]],'#2b114c');
+  line(side*19,-150,side*19,-74,light,1);
+ }
+ polygon([[-35,0],[0,-242],[35,0]],'#140e32');
+ polygon([[0,0],[0,-242],[35,0]],'#6c236c');
+ for(let j=63;j<240;j+=5){
+  const b=j*35/242;
+  for(let x=-b+1;x<b-1;x+=4)rect(x,j-242,2,2,rand()<.55?'#ffb2f0':'#34124c');
+ }
+ polygon([[-9,-180],[0,-242],[9,-180]],'#ffe1fb');
+ line(0,-242,-35,0,'#ffa8fe',1.4);beacon(0,-242,19);
+ c.restore();
+ blocks(2,'#16102e');
+ for(let x=0;x<W;x+=19)building(x,shore-8-rand()*27,20,dark,false);
+ // Water and broken reflections.
+ rect(0,shore,W,600-shore,gradient(c.createLinearGradient(0,shore,0,600),'#421251','#101033','#090c17'));
+ for(let i=0;i<W*2;i++){
+  const x=rand()*W,y=shore+rand()**2*120;
+  rect(x,y,rand()*18,rand()*1.7,Math.abs(x-X)<R*.84?'#ff46d988':rand()<.5?'#898aff60':'#ff85ed50');
+ }
+ // Bay Bridge western span, with steel X-bracing and suspended deck lights.
+ const span=small?W*.344:W*.26,deck=shore-18,anchor=small?W*.018:W*.476,bh=small?67:110;
+ for(let n=-2;n<4;n++){
+  const x=anchor+span*n;
+  c.save();c.translate(x,deck);c.scale(bh/110,bh/110);
+  rect(-13,20,26,17,dark);
+  for(const side of [-1,1]){
+   line(side*11,22,side*8,-117,dark,5);beacon(side*8,-117,13);
+  }
+  for(let y=-109;y<10;y+=21){
+   line(-9,y,9,y,dark,3);line(-9,y,9,y+21,dark,2);line(9,y,-9,y+21,dark,2);
+  }
+  c.restore();
+  for(let j=0;j<=span;j+=2){
+   const u=j/span,cy=deck-bh*(.1+.91*(2*u-1)**2);
+   rect(x+j,cy,2.4,2,dark);
+   if(j%10===0){line(x+j,cy,x+j,deck,'#080c24bd',1);rect(x+j,cy,2,1.6,'#ffcfff')}
+  }
+ }
+ rect(0,deck,W,7,dark);rect(0,deck+1,W,1,'#c06bcb');
+ for(let x=0;x<W;x+=9)rect(x,deck-1,3,1.4,'#ffd7ff');
+ rect(0,0,W,600,gradient(c.createLinearGradient(0,0,small?0:W*.61,small?390:0),'#090e21fa','#0c1025e8','#0c102595','#0e102200'));
+ rect(0,shore+12,W,600-shore,gradient(c.createLinearGradient(0,shore+12,0,590),'#090c1700','#090c17'));
  // Cache a soft light layer so dragging the slider only changes opacity.
  const haze=el('haze');
  haze.width=canvas.width;haze.height=canvas.height;
